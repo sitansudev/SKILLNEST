@@ -1,5 +1,7 @@
 import multer from "multer";
-import { Prisma } from "@prisma/client";
+import prismaPackage from "@prisma/client";
+
+const { Prisma } = prismaPackage;
 import { ZodError } from "zod";
 
 export function notFound(req, res) {

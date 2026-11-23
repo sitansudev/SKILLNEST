@@ -16,9 +16,19 @@ import {
   subjectRouter
 } from "./modules/subjects/subject.routes.js";
 import {
+  adminPyqRouter,
+  pyqRouter
+} from "./modules/pyqs/pyq.routes.js";
+
+import {
   errorHandler,
   notFound
 } from "./shared/middlewares/error.middleware.js";
+
+import {
+  adminVideoRouter,
+  videoRouter
+} from "./modules/videos/video.routes.js";
 
 export const app = express();
 
@@ -57,8 +67,12 @@ app.get("/api/v1/health", (req, res) => {
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/subjects", subjectRouter);
 app.use("/api/v1/notes", noteRouter);
+app.use("/api/v1/pyqs", pyqRouter);
+app.use("/api/v1/admin", adminPyqRouter);
 app.use("/api/v1/admin", adminSubjectRouter);
 app.use("/api/v1/admin", adminNoteRouter);
+app.use("/api/v1/courses", videoRouter);
+app.use("/api/v1/admin", adminVideoRouter);
 
 app.use(notFound);
 app.use(errorHandler);
