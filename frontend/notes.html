@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Notes | SKILLNEST</title>
+
+    <link rel="stylesheet" href="notes.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">SKILL<span>NEST</span></div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="notes.html" class="active">Study Notes</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </header>
+
+    <!-- Page Heading -->
+    <section class="page-header">
+        <h1>Study Notes</h1>
+        <p>Find your subject notes and prepare smarter for your exams.</p>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search subjects, chapters or notes..."
+        >
+
+        <select id="semesterFilter">
+            <option value="all">All Semesters</option>
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+            <option value="6">Semester 6</option>
+        </select>
+
+        <button onclick="searchNotes()">Search</button>
+    </section>
+
+    <!-- Subjects -->
+    <section class="notes-section">
+
+        <div class="section-title">
+            <h2>Available Study Materials</h2>
+            <p>Choose your subject and access its notes.</p>
+        </div>
+
+        <div class="notes-container" id="notesContainer">
+
+            <!-- Note Card 1 -->
+            <div class="note-card" data-semester="1">
+                <div class="note-icon">💻</div>
+                <span class="semester">Semester 1</span>
+                <h3>Programming Fundamentals</h3>
+                <p>Learn programming basics, algorithms and problem solving.</p>
+
+                <div class="note-info">
+                    <span>📚 5 Chapters</span>
+                    <span>📄 PDF Notes</span>
+                </div>
+
+                <a href="#" class="view-btn">View Notes →</a>
+            </div>
+
+            <!-- Note Card 2 -->
+            <div class="note-card" data-semester="2">
+                <div class="note-icon">🗄️</div>
+                <span class="semester">Semester 2</span>
+                <h3>Database Management</h3>
+                <p>Study DBMS concepts, SQL queries and database design.</p>
+
+                <div class="note-info">
+                    <span>📚 6 Chapters</span>
+                    <span>📄 PDF Notes</span>
+                </div>
+
+                <a href="#" class="view-btn">View Notes →</a>
+            </div>
+
+            <!-- Note Card 3 -->
+            <div class="note-card" data-semester="3">
+                <div class="note-icon">☕</div>
+                <span class="semester">Semester 3</span>
+                <h3>Java Programming</h3>
+                <p>Learn Java syntax, OOP concepts, strings and exception handling.</p>
+
+                <div class="note-info">
+                    <span>📚 7 Chapters</span>
+                    <span>📄 PDF Notes</span>
+                </div>
+
+                <a href="#" class="view-btn">View Notes →</a>
+            </div>
+
+            <!-- Note Card 4 -->
+            <div class="note-card" data-semester="4">
+                <div class="note-icon">🌐</div>
+                <span class="semester">Semester 4</span>
+                <h3>Computer Networks</h3>
+                <p>Understand network models, protocols and communication.</p>
+
+                <div class="note-info">
+                    <span>📚 5 Chapters</span>
+                    <span>📄 PDF Notes</span>
+                </div>
+
+                <a href="#" class="view-btn">View Notes →</a>
+            </div>
+
+            <!-- Note Card 5 -->
+            <div class="note-card" data-semester="5">
+                <div class="note-icon">📊</div>
+                <span class="semester">Semester 5</span>
+                <h3>Data Structures</h3>
+                <p>Study arrays, linked lists, stacks, queues and trees.</p>
+
+                <div class="note-info">
+                    <span>📚 6 Chapters</span>
+                    <span>📄 PDF Notes</span>
+                </div>
+
+                <a href="#" class="view-btn">View Notes →</a>
+            </div>
+
+            <!-- Note Card 6 -->
+            <div class="note-card" data-semester="6">
+                <div class="note-icon">🔐</div>
+                <span class="semester">Semester 6</span>
+                <h3>Cyber Security</h3>
+                <p>Explore security fundamentals and network protection.</p>
+
+                <div class="note-info">
+                    <span>📚 5 Chapters</span>
+                    <span>📄 PDF Notes</span>
+                </div>
+
+                <a href="#" class="view-btn">View Notes →</a>
+            </div>
+
+        </div>
+
+        <p id="noResults">No study materials found.</p>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>SKILL<span>NEST</span></h2>
+        <p>Learn Without Limits. Build Your Future.</p>
+        <p class="copyright">© 2026 SKILLNEST. All Rights Reserved.</p>
+    </footer>
+
+    <script src="notes.js"></script>
+
+</body>
+</html>

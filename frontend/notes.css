@@ -1,0 +1,263 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8fafc;
+    color: #172554;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #123c8c;
+}
+
+.logo span,
+footer span {
+    color: #2684ff;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #475569;
+    font-size: 15px;
+}
+
+nav a:hover,
+nav a.active {
+    color: #2563eb;
+}
+
+/* Page Header */
+.page-header {
+    background: linear-gradient(120deg, #123c8c, #2563eb);
+    color: white;
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.page-header p {
+    color: #dbeafe;
+    font-size: 16px;
+}
+
+/* Search */
+.search-section {
+    display: flex;
+    gap: 15px;
+    max-width: 1050px;
+    margin: -30px auto 60px;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.search-section input,
+.search-section select {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-section input:focus,
+.search-section select:focus {
+    border-color: #2563eb;
+}
+
+.search-section button {
+    padding: 14px 25px;
+    background: #2563eb;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-section button:hover {
+    background: #1d4ed8;
+}
+
+/* Notes */
+.notes-section {
+    padding: 0 8% 80px;
+}
+
+.section-title {
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #64748b;
+}
+
+.notes-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.note-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 28px;
+    transition: 0.3s;
+}
+
+.note-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(37,99,235,0.1);
+}
+
+.note-icon {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.semester {
+    display: inline-block;
+    background: #dbeafe;
+    color: #2563eb;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.note-card h3 {
+    margin: 18px 0 12px;
+    font-size: 20px;
+}
+
+.note-card p {
+    color: #64748b;
+    line-height: 1.7;
+    font-size: 14px;
+    min-height: 70px;
+}
+
+.note-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 22px 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.view-btn {
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    background: #2563eb;
+    color: white;
+    padding: 12px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.view-btn:hover {
+    background: #1d4ed8;
+}
+
+#noResults {
+    display: none;
+    text-align: center;
+    color: #64748b;
+    margin-top: 35px;
+}
+
+/* Footer */
+footer {
+    background: #102c63;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+footer h2 {
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #cbd5e1;
+}
+
+.copyright {
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .notes-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .search-section {
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .search-section {
+        flex-direction: column;
+        margin-top: -20px;
+    }
+
+    .notes-container {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header h1 {
+        font-size: 30px;
+    }
+}
