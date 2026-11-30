@@ -1,0 +1,219 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider     = "mysql"
+  url          = env("DATABASE_URL")
+  relationMode = "foreignKeys"
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+enum ResourceType {
+  NOTE
+  VIDEO
+  LINK
+  PDF
+  DOWNLOAD
+}
+
+enum Difficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum ResourceStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String    @db.VarChar(120)
+  email         String    @unique @db.VarChar(190)
+  emailVerified DateTime?
+  image         String?   @db.VarChar(500)
+  passwordHash  String?   @db.VarChar(100)
+  role          Role      @default(STUDENT)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts           Account[]
+  sessions           Session[]
+  passwordResets     PasswordResetToken[]
+  resources          Resource[]
+  bookmarks          Bookmark[]
+  views              ResourceView[]
+
+  @@index([role])
+}
+
+// Auth.js adapter-compatible tables (kept so OAuth providers can be added later)
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String  @db.VarChar(50)
+  provider          String  @db.VarChar(100)
+  providerAccountId String  @db.VarChar(190)
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String? @db.VarChar(50)
+  scope             String? @db.VarChar(255)
+  id_token          String? @db.Text
+  session_state     String? @db.VarChar(255)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique @db.VarChar(190)
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String   @db.VarChar(190)
+  token      String   @unique @db.VarChar(190)
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// Only the SHA-256 hash of the emailed token is stored.
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique @db.VarChar(64)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model ScienceBranch {
+  id          String    @id @default(cuid())
+  name        String    @unique @db.VarChar(100)
+  slug        String    @unique @db.VarChar(120)
+  description String?   @db.VarChar(500)
+  createdAt   DateTime  @default(now())
+  subjects    Subject[]
+}
+
+model Subject {
+  id        String        @id @default(cuid())
+  name      String        @db.VarChar(120)
+  slug      String        @db.VarChar(140)
+  branchId  String
+  createdAt DateTime      @default(now())
+  branch    ScienceBranch @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  topics    Topic[]
+
+  @@unique([branchId, slug])
+  @@index([slug])
+}
+
+model Topic {
+  id        String     @id @default(cuid())
+  name      String     @db.VarChar(120)
+  slug      String     @db.VarChar(140)
+  subjectId String
+  createdAt DateTime   @default(now())
+  subject   Subject    @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  resources Resource[]
+
+  @@unique([subjectId, slug])
+  @@index([slug])
+}
+
+model Category {
+  id        String     @id @default(cuid())
+  name      String     @unique @db.VarChar(100)
+  slug      String     @unique @db.VarChar(120)
+  resources Resource[]
+}
+
+model Tag {
+  id        String     @id @default(cuid())
+  name      String     @unique @db.VarChar(60)
+  slug      String     @unique @db.VarChar(80)
+  resources Resource[]
+}
+
+model Resource {
+  id          String         @id @default(cuid())
+  title       String         @db.VarChar(160)
+  slug        String         @unique @db.VarChar(190)
+  description String         @db.Text
+  content     String?        @db.LongText
+  type        ResourceType
+  url         String?        @db.VarChar(1000)
+  difficulty  Difficulty     @default(BEGINNER)
+  status      ResourceStatus @default(DRAFT)
+  publishedAt DateTime?
+  topicId     String
+  categoryId  String?
+  authorId    String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  topic     Topic          @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  category  Category?      @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  author    User?          @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  tags      Tag[]
+  bookmarks Bookmark[]
+  views     ResourceView[]
+
+  @@index([status, publishedAt])
+  @@index([type])
+  @@index([difficulty])
+  @@index([topicId])
+  @@index([categoryId])
+  @@index([authorId])
+}
+
+model Bookmark {
+  id         String   @id @default(cuid())
+  userId     String
+  resourceId String
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resource Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, resourceId])
+  @@index([resourceId])
+}
+
+// One row per user and resource; viewedAt is bumped on each visit.
+model ResourceView {
+  id         String   @id @default(cuid())
+  userId     String
+  resourceId String
+  viewCount  Int      @default(1)
+  viewedAt   DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resource Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, resourceId])
+  @@index([userId, viewedAt])
+  @@index([resourceId])
+}
