@@ -85,7 +85,7 @@ scripts/      commit-stages.sh
 1. Create Vercel Postgres from the project’s Storage tab, then connect it to the project as `DATABASE_URL`.
 2. In Vercel, add every required production variable from `.env.example`. Use the Vercel production URL for `NEXTAUTH_URL`, a new long random value for `NEXTAUTH_SECRET`, and real SMTP credentials for password-reset email.
 3. From a terminal that can reach the production database, run `DATABASE_URL="…" npm run db:deploy`, then run `DATABASE_URL="…" npm run db:seed` once if you want the included sample data and admin user.
-4. Deploy from Vercel or with `npx vercel --prod`. Vercel automatically runs `npm run build`.
+4. Deploy from Vercel or with `npx vercel --prod`. The production build applies committed migrations and runs the idempotent seed script, creating the initial administrator when the seed credentials are configured.
 
 ## Publishing to GitHub
 
