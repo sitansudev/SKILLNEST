@@ -10,7 +10,7 @@ A minimal study-resource platform for students of the sciences: Computer Science
 - Resource types: notes, video lessons (YouTube and Vimeo embedded), links, PDFs, downloads
 - Resource page with tags, author, date, viewer, save/bookmark and related resources
 - Student dashboard: recently viewed, saved, subjects being explored
-- Nest Mentor: authenticated AI study coaching for explanations, revision plans and step-by-step hints
+- Nest Mentor: authenticated AI study coaching for explanations, revision plans and step-by-step hints, powered by WebLLM in the browser
 - Admin dashboard: create, edit, publish, unpublish, categorise and delete resources
 - Signup, login, logout, forgot-password and reset-password (SHA-256-hashed tokens, 1-hour expiry, single use)
 - Roles `STUDENT` and `ADMIN`, enforced in middleware and again on every server action and admin page
@@ -63,8 +63,6 @@ npm run build && npm start
 | `DATABASE_URL` | yes | PostgreSQL connection string |
 | `NEXTAUTH_URL` | yes | Public site URL, also used in reset links |
 | `NEXTAUTH_SECRET` | yes | Signs session tokens |
-| `OPENAI_API_KEY` | for Nest Mentor | Server-side OpenAI API key; never expose it in client code |
-| `OPENAI_MODEL` | no | Mentor model; defaults to `gpt-6.2-astra` |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM` | for email | Password-reset email. If `SMTP_HOST` is empty the link is printed to the server console |
 | `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | seed only | First admin account |
 
@@ -101,6 +99,7 @@ git push -u origin main
 
 ## Notes
 
+- Nest Mentor uses WebLLM with the Qwen2.5 1.5B model, running locally in the student's browser. It needs a WebGPU-capable browser, sufficient device memory, and an initial model download of roughly 1 GB or more. Downloaded model files may be cached by the browser; chat is held in page memory and is not saved. The small model can make mistakes, so verify important answers.
 - New signups are always `STUDENT`. Admins come from the seed script or a direct database update.
 - Sample PDF and download entries use placeholder URLs and are seeded as drafts. Replace the URLs in the admin dashboard before publishing.
 - Login and password-reset requests are not rate limited. Put a rate limiter (for example at your reverse proxy or with Upstash) in front of `/api/auth` and the forgot-password form before a public launch.
