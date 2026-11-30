@@ -10,6 +10,7 @@ const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif", dis
 export const metadata = {
   title: { default: "SkillNest: science study resources", template: "%s | SkillNest" },
   description: "Notes, video lessons, PDFs and links for students of Computer Science, Physics, Chemistry, Mathematics, Biology and Engineering.",
+  icons: { icon: "/skillnest-mark.svg" },
 };
 
 export default function RootLayout({ children }) {

@@ -11,6 +11,7 @@ A minimal study-resource platform for students of the sciences: Computer Science
 - Resource page with tags, author, date, viewer, save/bookmark and related resources
 - Student dashboard: recently viewed, saved, subjects being explored
 - Nest Mentor: authenticated AI study coaching for explanations, revision plans and step-by-step hints, powered by WebLLM in the browser
+- Custom SkillNest logo and browser icon (`public/skillnest-mark.svg`)
 - Admin dashboard: create, edit, publish, unpublish, categorise and delete resources
 - Signup, login, logout, forgot-password and reset-password (SHA-256-hashed tokens, 1-hour expiry, single use)
 - Roles `STUDENT` and `ADMIN`, enforced in middleware and again on every server action and admin page
