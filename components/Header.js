@@ -14,6 +14,7 @@ export default async function Header() {
         <nav aria-label="Main" className="flex flex-wrap items-center gap-5">
           <Link href="/resources" className={linkClass}>Browse</Link>
           {user && <Link href="/dashboard" className={linkClass}>Dashboard</Link>}
+          {user && <Link href="/mentor" className={linkClass}>Mentor</Link>}
           {user?.role === "ADMIN" && <Link href="/admin" className={linkClass}>Admin</Link>}
           {user ? (
             <SignOutButton />

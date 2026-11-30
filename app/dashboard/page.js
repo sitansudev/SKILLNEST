@@ -14,6 +14,7 @@ export default async function DashboardPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="text-3xl font-semibold">Welcome back, {user.name.split(" ")[0]}</h1>
+      <p className="mt-3 text-muted">Need help with a concept or study plan? <Link href="/mentor" className="text-brand underline">Ask Nest Mentor</Link>.</p>
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_18rem]">
         <div className="space-y-12">
