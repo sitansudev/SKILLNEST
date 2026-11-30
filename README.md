@@ -2,7 +2,7 @@
 
 A minimal study-resource platform for students of the sciences: Computer Science, Physics, Chemistry, Mathematics, Biology and Engineering.
 
-**Stack:** Next.js 15 (App Router) and React, JavaScript only, MySQL, Prisma, Tailwind CSS, Auth.js (NextAuth v4) with email and password.
+**Stack:** Next.js 15 (App Router) and React, JavaScript only, Vercel Postgres, Prisma, Tailwind CSS, Auth.js (NextAuth v4) with email and password.
 
 ## Features
 
@@ -17,7 +17,7 @@ A minimal study-resource platform for students of the sciences: Computer Science
 ## Requirements
 
 - Node.js 18.18 or newer
-- MySQL 8 (or compatible)
+- PostgreSQL 14 or newer (Vercel Postgres recommended)
 
 ## Setup
 
@@ -31,7 +31,7 @@ cp .env.example .env        # then fill in the values
 Create the database, then set `DATABASE_URL` in `.env`:
 
 ```sql
-CREATE DATABASE skillnest CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE skillnest;
 ```
 
 Generate `NEXTAUTH_SECRET` with `openssl rand -base64 32`. To create the first admin, set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` before seeding.
@@ -45,7 +45,7 @@ npm run db:deploy                    # production: apply committed migrations
 npm run db:studio                    # browse data
 ```
 
-The initial MySQL migration is committed in `prisma/migrations`, so a new environment can use `npm run db:deploy` without creating a migration first.
+The initial PostgreSQL migration is committed in `prisma/migrations`, so a new environment can use `npm run db:deploy` without creating a migration first.
 
 ### Run
 
@@ -59,7 +59,7 @@ npm run build && npm start
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `DATABASE_URL` | yes | MySQL connection string |
+| `DATABASE_URL` | yes | PostgreSQL connection string |
 | `NEXTAUTH_URL` | yes | Public site URL, also used in reset links |
 | `NEXTAUTH_SECRET` | yes | Signs session tokens |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM` | for email | Password-reset email. If `SMTP_HOST` is empty the link is printed to the server console |
@@ -82,8 +82,8 @@ scripts/      commit-stages.sh
 
 ## Deployment
 
-1. Provision a public MySQL database that accepts connections from Vercel, then copy its connection string as `DATABASE_URL`.
-2. In Vercel, import `sitansudev/SKILLNEST` and add every required production variable from `.env.example`. Use the Vercel production URL for `NEXTAUTH_URL`, a new long random value for `NEXTAUTH_SECRET`, and real SMTP credentials for password-reset email.
+1. Create Vercel Postgres from the project’s Storage tab, then connect it to the project as `DATABASE_URL`.
+2. In Vercel, add every required production variable from `.env.example`. Use the Vercel production URL for `NEXTAUTH_URL`, a new long random value for `NEXTAUTH_SECRET`, and real SMTP credentials for password-reset email.
 3. From a terminal that can reach the production database, run `DATABASE_URL="…" npm run db:deploy`, then run `DATABASE_URL="…" npm run db:seed` once if you want the included sample data and admin user.
 4. Deploy from Vercel or with `npx vercel --prod`. Vercel automatically runs `npm run build`.
 

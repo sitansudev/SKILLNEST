@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider     = "mysql"
+  provider     = "postgresql"
   url          = env("DATABASE_URL")
   relationMode = "foreignKeys"
 }
@@ -162,7 +162,7 @@ model Resource {
   title       String         @db.VarChar(160)
   slug        String         @unique @db.VarChar(190)
   description String         @db.Text
-  content     String?        @db.LongText
+  content     String?        @db.Text
   type        ResourceType
   url         String?        @db.VarChar(1000)
   difficulty  Difficulty     @default(BEGINNER)
